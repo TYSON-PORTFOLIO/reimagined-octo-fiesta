@@ -1,0 +1,44 @@
+# ============================================================================
+# Render Blueprint — Develop With Aman (Next.js 16 + Prisma PostgreSQL)
+# Deploy via Render Dashboard -> New -> Blueprint -> Connect GitHub Repo
+# ============================================================================
+
+services:
+  - type: web
+    name: develop-with-aman
+    runtime: node
+    plan: free
+    healthCheckPath: /api/health
+    buildCommand: npm install --include=dev --legacy-peer-deps && npm run render:build
+    startCommand: npm run render:start
+    envVars:
+      - key: NODE_VERSION
+        value: "20.18.0"
+      - key: NODE_ENV
+        value: production
+      - key: NPM_CONFIG_PRODUCTION
+        value: "false"
+      - key: NPM_CONFIG_LEGACY_PEER_DEPS
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: develop-with-aman-db
+          property: connectionString
+      - key: NEXT_PUBLIC_UPI_ID
+        value: "8092043236@ybl"
+      - key: NEXT_PUBLIC_PAYEE_NAME
+        value: "Develop With Aman"
+      - key: PAYMENT_GATEWAY_PROVIDER
+        value: sandbox
+      - key: SEED_ADMIN_EMAIL
+        value: "dineshgupta789@gmail.com"
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: develop-with-aman-db
+    databaseName: develop_with_aman
+    user: dwa_user
+    plan: free

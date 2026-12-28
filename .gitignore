@@ -1,0 +1,57 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production & archives
+/build
+*.zip
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env files (keep templates tracked, never commit secrets)
+.env*
+!.env.example
+!.env.render.example
+
+# database & backups & user uploads
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-wal
+prisma/*.db-shm
+/backups/
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# clean upload folder & separate EngineHost PHP artifacts (excluded from GitHub + Render repo)
+/github-render-ready/
+/app_private/
+/frontend/
+/public_html/
+/database/
+/storage/
+API_DOCUMENTATION.md
+BACKUP_AND_RESTORE_GUIDE.md
+CPANEL_INSTALLATION_GUIDE.md
+DEPLOYMENT_READINESS_REPORT.md
+SECURITY_REPORT.md
+scripts/local-router.php
+tests/php_backend_test.php
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
